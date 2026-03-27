@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wego Leave Hub — Singapore</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  :root {
+    --g: #5cb531; --gd: #489424; --gl: #e8f5e0; --g50: #f4faf0;
+    --50: #f9fafb; --100: #f3f4f6; --200: #e5e7eb; --300: #d1d5db;
+    --400: #9ca3af; --500: #6b7280; --600: #4b5563; --700: #374151;
+    --800: #1f2937; --900: #111827;
+    --r: 14px;
+    --sh: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+    --sh-md: 0 4px 12px rgba(0,0,0,.08);
+    --sh-lg: 0 12px 32px rgba(0,0,0,.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: var(--50); color: var(--800); -webkit-font-smoothing: antialiased; }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: white; border-bottom: 1px solid var(--200);
+    padding: 12px 32px; display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 200;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; }
+  .topbar-logo { font-weight: 900; font-size: 22px; color: var(--g); letter-spacing: -1px; }
+  .topbar-divider { width: 1px; height: 24px; background: var(--200); }
+  .topbar-title { font-size: 14px; font-weight: 600; color: var(--700); }
+  .topbar-badge { font-size: 11px; background: var(--gl); color: var(--gd); padding: 3px 10px; border-radius: 12px; font-weight: 600; }
+
+  /* ── SEARCH BAR ── */
+  .search-wrap {
+    position: relative; width: 320px;
+  }
+  .search-wrap input {
+    width: 100%; padding: 9px 14px 9px 38px; border: 1px solid var(--200);
+    border-radius: 10px; font-size: 14px; font-family: inherit; outline: none;
+    background: var(--50); transition: all .2s;
+  }
+  .search-wrap input:focus { border-color: var(--g); box-shadow: 0 0 0 3px var(--gl); background: white; }
+  .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--400); }
+
+  /* ── TABS ── */
+  .tabs-bar {
+    background: white; border-bottom: 1px solid var(--200);
+    display: flex; gap: 0; overflow-x: auto; padding: 0 32px;
+  }
+  .tab-btn {
+    padding: 14px 20px; font-size: 13px; font-weight: 600; color: var(--500);
+    border: none; background: none; cursor: pointer; white-space: nowrap;
+    border-bottom: 2px solid transparent; transition: all .15s; font-family: inherit;
+  }
+  .tab-btn:hover { color: var(--700); }
+  .tab-btn.active { color: var(--gd); border-bottom-color: var(--g); }
+
+  /* ── LAYOUT ── */
+  .app { max-width: 1120px; margin: 0 auto; padding: 28px 32px 80px; }
+
+  /* ── TAB PANELS ── */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ════════════════════════════════════════════
+     OVERVIEW TAB
+     ════════════════════════════════════════════ */
+  .overview-hero {
+    background: linear-gradient(135deg, #3a7d1a 0%, #5cb531 50%, #6fc842 100%);
+    border-radius: var(--r); padding: 40px; color: white; margin-bottom: 28px;
+    position: relative; overflow: hidden;
+  }
+  .overview-hero::after {
+    content: ''; position: absolute; right: -40px; top: -40px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(255,255,255,.08);
+  }
+  .overview-hero h1 { font-size: 30px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 8px; position: relative; z-index: 1; }
+  .overview-hero p { font-size: 15px; opacity: .9; max-width: 560px; line-height: 1.6; position: relative; z-index: 1; }
+
+  /* SUMMARY CARDS */
+  .cards-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px; margin-bottom: 28px;
+  }
+  .s-card {
+    background: white; border: 1px solid var(--200); border-radius: var(--r);
+    padding: 20px; cursor: pointer; transition: all .2s; position: relative; overflow: hidden;
+  }
+  .s-card:hover { box-shadow: var(--sh-md); transform: translateY(-2px); border-color: var(--g); }
+  .s-card .sc-icon { font-size: 28px; margin-bottom: 10px; }
+  .s-card .sc-days { font-size: 28px; font-weight: 800; color: var(--gd); line-height: 1; }
+  .s-card .sc-unit { font-size: 12px; color: var(--500); font-weight: 500; margin-top: 2px; }
+  .s-card .sc-label { font-size: 13px; font-weight: 600; color: var(--700); margin-top: 8px; }
+  .s-card .sc-elig { font-size: 11px; color: var(--400); margin-top: 4px; }
+
+  /* PROVISIONS */
+  .prov-card {
+    background: white; border: 1px solid var(--200); border-radius: var(--r);
+    padding: 28px; box-shadow: var(--sh);
+  }
+  .prov-card h2 { font-size: 16px; font-weight: 700; color: var(--900); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .prov-item {
+    display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--100);
+    font-size: 13px; color: var(--600); line-height: 1.7;
+  }
+  .prov-item:last-child { border-bottom: none; }
+  .prov-dot { width: 6px; height: 6px; background: var(--g); border-radius: 50%; flex-shrink: 0; margin-top: 8px; }
+
+  /* ════════════════════════════════════════════
+     LEAVE TYPES TAB
+     ════════════════════════════════════════════ */
+  .leave-filters {
+    display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .filter-chip {
+    padding: 7px 16px; border-radius: 20px; font-size: 13px; font-weight: 600;
+    border: 1px solid var(--200); background: white; cursor: pointer;
+    transition: all .15s; font-family: inherit; color: var(--600);
+  }
+  .filter-chip:hover { border-color: var(--g); color: var(--gd); }
+  .filter-chip.active { background: var(--gd); color: white; border-color: var(--gd); }
+
+  .leave-card {
+    background: white; border: 1px solid var(--200); border-radius: var(--r);
+    margin-bottom: 16px; overflow: hidden; box-shadow: var(--sh); transition: all .3s;
+  }
+  .leave-card.highlight { border-color: var(--g); box-shadow: 0 0 0 3px var(--gl); }
+  .leave-card.hidden { display: none; }
+  .lc-head {
+    padding: 20px 24px; display: flex; align-items: center; gap: 16px;
+    cursor: pointer; user-select: none; transition: background .1s;
+  }
+  .lc-head:hover { background: var(--50); }
+  .lc-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .lc-info { flex: 1; }
+  .lc-info h3 { font-size: 16px; font-weight: 700; color: var(--900); }
+  .lc-info .lc-sub { font-size: 12px; color: var(--500); margin-top: 1px; }
+  .lc-badge { background: var(--gl); color: var(--gd); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 16px; white-space: nowrap; }
+  .lc-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .lc-tag { font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: .4px; }
+  .lc-arrow { color: var(--400); transition: transform .3s; width: 20px; }
+  .leave-card.open .lc-arrow { transform: rotate(180deg); }
+
+  .lc-body { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+  .leave-card.open .lc-body { max-height: 3000px; }
+  .lc-body-inner { padding: 0 24px 24px; border-top: 1px solid var(--100); }
+
+  .detail-row { padding: 14px 0; border-bottom: 1px solid var(--100); }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row .dr-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .7px; color: var(--400); margin-bottom: 5px;
+  }
+  .detail-row .dr-value { font-size: 14px; color: var(--700); line-height: 1.7; }
+  .detail-row .dr-value ul { list-style: none; padding: 0; }
+  .detail-row .dr-value ul li { padding: 3px 0 3px 18px; position: relative; }
+  .detail-row .dr-value ul li::before { content: ''; position: absolute; left: 0; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--g); }
+  .detail-row .dr-value ul ul { margin-left: 16px; margin-top: 4px; }
+  .detail-row .dr-value ul ul li::before { background: transparent; border: 1.5px solid var(--300); width: 5px; height: 5px; }
+
+  .callout {
+    border-radius: 10px; padding: 12px 16px; margin-top: 10px; font-size: 13px;
+    display: flex; gap: 10px; align-items: flex-start; line-height: 1.6;
+  }
+  .callout-green { background: var(--g50); border: 1px solid #c0e0a8; color: #2d6b10; }
+  .callout-blue { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .callout-amber { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+
+  /* ════════════════════════════════════════════
+     CALCULATOR TAB
+     ════════════════════════════════════════════ */
+  .calc-layout { display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 800px) { .calc-layout { grid-template-columns: 1fr; } }
+
+  .calc-form {
+    background: white; border: 1px solid var(--200); border-radius: var(--r);
+    padding: 28px; box-shadow: var(--sh);
+  }
+  .calc-form h2 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .calc-form .calc-desc { font-size: 13px; color: var(--500); margin-bottom: 24px; }
+
+  .field { margin-bottom: 20px; }
+  .field label { display: block; font-size: 13px; font-weight: 600; color: var(--700); margin-bottom: 6px; }
+  .field input, .field select {
+    width: 100%; padding: 10px 14px; border: 1px solid var(--200); border-radius: 10px;
+    font-size: 14px; font-family: inherit; outline: none; background: var(--50);
+    transition: all .2s;
+  }
+  .field input:focus, .field select:focus { border-color: var(--g); box-shadow: 0 0 0 3px var(--gl); background: white; }
+
+  .calc-btn {
+    width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 14px;
+    font-weight: 700; font-family: inherit; cursor: pointer; transition: all .15s;
+    background: var(--gd); color: white;
+  }
+  .calc-btn:hover { background: #3d8020; transform: translateY(-1px); box-shadow: var(--sh-md); }
+
+  .calc-results {
+    background: white; border: 1px solid var(--200); border-radius: var(--r);
+    padding: 28px; box-shadow: var(--sh); min-height: 300px;
+  }
+  .calc-results h2 { font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+  .calc-empty { text-align: center; padding: 60px 20px; color: var(--400); }
+  .calc-empty .ce-icon { font-size: 48px; margin-bottom: 12px; }
+  .calc-empty p { font-size: 14px; }
+
+  .result-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; border-radius: 10px; margin-bottom: 8px;
+    transition: all .15s;
+  }
+  .result-row:hover { transform: translateX(4px); }
+  .rr-left { display: flex; align-items: center; gap: 12px; }
+  .rr-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .rr-name { font-size: 14px; font-weight: 600; color: var(--800); }
+  .rr-note { font-size: 11px; color: var(--500); }
+  .rr-days { font-size: 20px; font-weight: 800; }
+  .rr-unit { font-size: 11px; font-weight: 500; color: var(--500); margin-left: 4px; }
+
+  .result-total {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px; border-radius: 12px; margin-top: 16px;
+    background: linear-gradient(135deg, var(--gd), var(--g));
+    color: white;
+  }
+  .rt-label { font-size: 15px; font-weight: 700; }
+  .rt-num { font-size: 28px; font-weight: 900; }
+  .rt-unit { font-size: 12px; opacity: .8; margin-left: 4px; }
+
+  /* ════════════════════════════════════════════
+     FAQ TAB
+     ════════════════════════════════════════════ */
+  .faq-card {
+    background: white; border: 1px solid var(--200); border-radius: var(--r);
+    margin-bottom: 10px; overflow: hidden; box-shadow: var(--sh);
+  }
+  .faq-q {
+    padding: 18px 24px; font-size: 14px; font-weight: 600; color: var(--800);
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    transition: background .1s; gap: 16px;
+  }
+  .faq-q:hover { background: var(--50); }
+  .faq-q svg { flex-shrink: 0; color: var(--400); transition: transform .3s; }
+  .faq-card.open .faq-q svg { transform: rotate(180deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height .4s ease;
+  }
+  .faq-card.open .faq-a { max-height: 600px; }
+  .faq-a-inner {
+    padding: 0 24px 20px; font-size: 14px; color: var(--600); line-height: 1.7;
+    border-top: 1px solid var(--100);
+  }
+  .faq-a-inner p { margin-top: 12px; }
+  .faq-a-inner strong { color: var(--800); }
+
+  /* ── NO RESULTS ── */
+  .no-results { text-align: center; padding: 48px 20px; color: var(--400); }
+  .no-results .nr-icon { font-size: 40px; margin-bottom: 8px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .topbar { padding: 10px 16px; flex-direction: column; gap: 10px; }
+    .search-wrap { width: 100%; }
+    .tabs-bar { padding: 0 16px; }
+    .app { padding: 20px 16px 60px; }
+    .overview-hero { padding: 28px; }
+    .overview-hero h1 { font-size: 24px; }
+    .cards-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .lc-tags { display: none; }
+  }
+
+  /* smooth scroll */
+  html { scroll-behavior: smooth; }
+
+  /* search highlight */
+  mark { background: #fef08a; padding: 1px 3px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">wego</div>
+    <div class="topbar-divider"></div>
+    <div class="topbar-title">Leave Hub</div>
+    <span class="topbar-badge">Singapore</span>
+  </div>
+  <div class="search-wrap">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <input type="text" id="globalSearch" placeholder="Search leaves, rules, entitlements..." oninput="handleSearch(this.value)">
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-bar">
+  <button class="tab-btn active" onclick="switchTab('overview', this)">Overview</button>
+  <button class="tab-btn" onclick="switchTab('leaves', this)">Leave Types</button>
+  <button class="tab-btn" onclick="switchTab('calculator', this)">Calculator</button>
+  <button class="tab-btn" onclick="switchTab('faq', this)">FAQ</button>
+</div>
+
+<div class="app">
+
+<!-- ═══════════════════ OVERVIEW TAB ═══════════════════ -->
+<div class="tab-panel active" id="tab-overview">
+  <div class="overview-hero">
+    <h1>Your Leave at a Glance</h1>
+    <p>Wego supports work-life balance with comprehensive leave entitlements under Singaporean Labour Law. Explore your benefits below or use the calculator to see your personal entitlements.</p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="s-card" onclick="goToLeave('annual')">
+      <div class="sc-icon">&#127796;</div>
+      <div class="sc-days">22</div>
+      <div class="sc-unit">days / year</div>
+      <div class="sc-label">Annual + Casual</div>
+      <div class="sc-elig">After 1 year of service</div>
+    </div>
+    <div class="s-card" onclick="goToLeave('sick')">
+      <div class="sc-icon">&#129657;</div>
+      <div class="sc-days">14–60</div>
+      <div class="sc-unit">days / year</div>
+      <div class="sc-label">Sick Leave</div>
+      <div class="sc-elig">From day one</div>
+    </div>
+    <div class="s-card" onclick="goToLeave('marriage')">
+      <div class="sc-icon">&#128141;</div>
+      <div class="sc-days">3</div>
+      <div class="sc-unit">days (once)</div>
+      <div class="sc-label">Marriage Leave</div>
+      <div class="sc-elig">Post-probation</div>
+    </div>
+    <div class="s-card" onclick="goToLeave('childcare')">
+      <div class="sc-icon">&#128118;</div>
+      <div class="sc-days">2–6</div>
+      <div class="sc-unit">days / year</div>
+      <div class="sc-label">Childcare Leave</div>
+      <div class="sc-elig">Post-probation</div>
+    </div>
+    <div class="s-card" onclick="goToLeave('maternity')">
+      <div class="sc-icon">&#129328;</div>
+      <div class="sc-days">90–120</div>
+      <div class="sc-unit">days</div>
+      <div class="sc-label">Maternity Leave</div>
+      <div class="sc-elig">After 90 days of employment</div>
+    </div>
+    <div class="s-card" onclick="goToLeave('paternity')">
+      <div class="sc-icon">&#128104;</div>
+      <div class="sc-days">5–14</div>
+      <div class="sc-unit">days</div>
+      <div class="sc-label">Paternity Leave</div>
+      <div class="sc-elig">Post-probation</div>
+    </div>
+    <div class="s-card" onclick="goToLeave('compassionate')">
+      <div class="sc-icon">&#128156;</div>
+      <div class="sc-days">5</div>
+      <div class="sc-unit">working days</div>
+      <div class="sc-label">Compassionate</div>
+      <div class="sc-elig">From day one</div>
+    </div>
+    <div class="s-card" onclick="goToLeave('unpaid')">
+      <div class="sc-icon">&#128197;</div>
+      <div class="sc-days">&mdash;</div>
+      <div class="sc-unit">case by case</div>
+      <div class="sc-label">Unpaid Leave</div>
+      <div class="sc-elig">Manager + HR approval</div>
+    </div>
+    <div class="s-card" onclick="goToLeave('public')">
+      <div class="sc-icon">&#127881;</div>
+      <div class="sc-days">11</div>
+      <div class="sc-unit">days / year</div>
+      <div class="sc-label">Public Holidays</div>
+      <div class="sc-elig">Per government gazette</div>
+    </div>
+  </div>
+
+  <div class="prov-card">
+    <h2>&#128220; General Provisions — Things Everyone Should Know</h2>
+    <div class="prov-item"><span class="prov-dot"></span><span>Upon resignation, only <strong>accrued annual leave</strong> is eligible for encashment. Other leave types are not applicable.</span></div>
+    <div class="prov-item"><span class="prov-dot"></span><span>Sick leave cannot be combined with other leave types, except maternity and annual leave — and only with a <strong>medical certificate</strong> and manager approval.</span></div>
+    <div class="prov-item"><span class="prov-dot"></span><span>Only annual leave can be <strong>carried forward</strong>. All other unused leave is forfeited at year-end.</span></div>
+    <div class="prov-item"><span class="prov-dot"></span><span>Employees may not offset the notice period against unused leave, except for <strong>annual leave</strong>.</span></div>
+    <div class="prov-item"><span class="prov-dot"></span><span>No leave during the notice period, except <strong>sick leave</strong> (medical reason) and <strong>annual leave</strong> (if pre-approved).</span></div>
+    <div class="prov-item"><span class="prov-dot"></span><span>All requests via <strong>BambooHR</strong> with <strong>30 days' advance notice</strong>. Manager approval is mandatory.</span></div>
+    <div class="prov-item"><span class="prov-dot"></span><span>Unpaid leave exceeding 2 weeks: no benefits accrual or bonus eligibility for that period.</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ LEAVE TYPES TAB ═══════════════════ -->
+<div class="tab-panel" id="tab-leaves">
+
+  <div class="leave-filters">
+    <button class="filter-chip active" onclick="filterLeaves('all', this)">All Leaves</button>
+    <button class="filter-chip" onclick="filterLeaves('paid', this)">Paid</button>
+    <button class="filter-chip" onclick="filterLeaves('day1', this)">From Day 1</button>
+    <button class="filter-chip" onclick="filterLeaves('probation', this)">Post-Probation</button>
+    <button class="filter-chip" onclick="filterLeaves('parent', this)">Parents</button>
+  </div>
+
+  <!-- ANNUAL -->
+  <div class="leave-card" id="lc-annual" data-tags="paid day1" data-search="annual leave casual vacation pto time off rest travel accrual carry forward">
+    <div class="lc-head" onclick="toggleLC(this)">
+      <div class="lc-icon" style="background:#e8f5e0">&#127796;</div>
+      <div class="lc-info">
+        <h3>Annual Leave</h3>
+        <div class="lc-sub">Paid time off for rest, travel, and personal needs</div>
+      </div>
+      <div class="lc-tags">
+        <span class="lc-tag" style="background:#e8f5e0;color:#489424;">Paid</span>
+        <span class="lc-tag" style="background:#eff6ff;color:#2563eb;">Carry Forward</span>
+      </div>
+      <span class="lc-badge">14 + 8 days</span>
+      <svg class="lc-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="lc-body"><div class="lc-body-inner">
+      <div class="detail-row"><div class="dr-label">Eligibility</div><div class="dr-value">Accrued during probation. Full entitlement post-probation.</div></div>
+      <div class="detail-row"><div class="dr-label">Entitlement</div><div class="dr-value"><ul><li><strong>22 fully paid days / year</strong> — 14 annual + 8 casual (after 1 year of service).</li><li>Pro-rated for new joiners and exiting employees.</li></ul></div></div>
+      <div class="detail-row"><div class="dr-label">Accrual</div><div class="dr-value">Credited at the start of each calendar month.</div></div>
+      <div class="detail-row"><div class="dr-label">Utilization</div><div class="dr-value">Max <strong>15 consecutive calendar days</strong> at a time.</div></div>
+      <div class="detail-row"><div class="dr-label">Advance Leave</div><div class="dr-value">Full entitlement may be used in advance after completing probation.</div></div>
+      <div class="detail-row"><div class="dr-label">Planning</div><div class="dr-value"><ul><li>Submit schedules to your manager at the start of the year.</li><li>Reviewed quarterly/biannually for balanced distribution and no overlap among senior staff.</li></ul></div></div>
+      <div class="detail-row"><div class="dr-label">Carry Forward</div><div class="dr-value"><ul><li>Up to <strong>50%</strong> of annual leave carries over.</li><li>Casual leave does <strong>not</strong> carry forward.</li><li>All carried-forward leave must be used by <strong>30 June</strong> or it's forfeited.</li></ul></div></div>
+      <div class="detail-row"><div class="dr-label">Resignation</div><div class="dr-value"><ul><li>Cannot apply for annual leave once resignation is accepted.</li><li>Pre-approved leave during notice period needs manager agreement.</li><li>Excess leave taken is deducted from final salary.</li><li>Terminated during probation: accrued leave forfeited, used days deducted from settlement.</li></ul></div></div>
+    </div></div>
+  </div>
+
+  <!-- SICK -->
+  <div class="leave-card" id="lc-sick" data-tags="paid day1" data-search="sick leave illness hospital medical certificate doctor outpatient hospitalization">
+    <div class="lc-head" onclick="toggleLC(this)">
+      <div class="lc-icon" style="background:#fff1f2">&#129657;</div>
+      <div class="lc-info">
+        <h3>Sick Leave</h3>
+        <div class="lc-sub">Outpatient and hospitalisation coverage</div>
+      </div>
+      <div class="lc-tags">
+        <span class="lc-tag" style="background:#fff1f2;color:#e11d48;">Paid</span>
+        <span class="lc-tag" style="background:#fef2f2;color:#dc2626;">From Day 1</span>
+      </div>
+      <span class="lc-badge">14 – 60 days</span>
+      <svg class="lc-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="lc-body"><div class="lc-body-inner">
+      <div class="detail-row"><div class="dr-label">Eligibility</div><div class="dr-value">From the commencement of employment.</div></div>
+      <div class="detail-row"><div class="dr-label">Entitlement</div><div class="dr-value"><ul><li><strong>14 days / year</strong> — outpatient (no hospitalisation)</li><li><strong>60 days / year</strong> — if hospitalisation is necessary (includes the 14 outpatient days)</li></ul></div></div>
+      <div class="detail-row"><div class="dr-label">Medical Certificate</div><div class="dr-value">May be required if sick leave:<ul><li>Is more than 2 consecutive days</li><li>Is taken before/after a weekend, public holiday, or leave day</li><li>Is taken during the notice period</li></ul></div></div>
+      <div class="detail-row"><div class="dr-label">Details</div><div class="dr-value"><ul><li>Cannot substitute annual leave during illness on annual leave.</li><li>Excess sick leave deducted from final salary.</li><li>Misuse may result in disciplinary action.</li><li>Sickness from personal misconduct (e.g. substance) — no salary entitlement.</li></ul></div></div>
+    </div></div>
+  </div>
+
+  <!-- MARRIAGE -->
+  <div class="leave-card" id="lc-marriage" data-tags="paid probation" data-search="marriage leave wedding married certificate">
+    <div class="lc-head" onclick="toggleLC(this)">
+      <div class="lc-icon" style="background:#faf5ff">&#128141;</div>
+      <div class="lc-info">
+        <h3>Marriage Leave</h3>
+        <div class="lc-sub">Celebrate your special day</div>
+      </div>
+      <div class="lc-tags">
+        <span class="lc-tag" style="background:#faf5ff;color:#9333ea;">Paid</span>
+        <span class="lc-tag" style="background:#f5f3ff;color:#7c3aed;">Once Only</span>
+      </div>
+      <span class="lc-badge">3 days</span>
+      <svg class="lc-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="lc-body"><div class="lc-body-inner">
+      <div class="detail-row"><div class="dr-label">Eligibility</div><div class="dr-value">After completion of the probationary period.</div></div>
+      <div class="detail-row"><div class="dr-label">Entitlement</div><div class="dr-value"><strong>3 days</strong> of paid marriage leave — once during employment.</div></div>
+      <div class="detail-row"><div class="dr-label">Requirements</div><div class="dr-value"><ul><li>Must be taken on the day of or within <strong>7 days</strong> of the marriage.</li><li>All 3 days must be used together — cannot be split.</li><li>Marriage certificate must be submitted to HR.</li></ul></div></div>
+    </div></div>
+  </div>
+
+  <!-- CHILDCARE -->
+  <div class="leave-card" id="lc-childcare" data-tags="paid probation parent" data-search="childcare leave children kids child below 7 extended singaporean citizen vaccination hospital">
+    <div class="lc-head" onclick="toggleLC(this)">
+      <div class="lc-icon" style="background:#eff6ff">&#128118;</div>
+      <div class="lc-info">
+        <h3>Childcare Leave</h3>
+        <div class="lc-sub">Time for your children aged below 7 (or 12 for extended)</div>
+      </div>
+      <div class="lc-tags">
+        <span class="lc-tag" style="background:#eff6ff;color:#2563eb;">Paid</span>
+        <span class="lc-tag" style="background:#fef3c7;color:#92400e;">Parents</span>
+      </div>
+      <span class="lc-badge">2 – 6 days</span>
+      <svg class="lc-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="lc-body"><div class="lc-body-inner">
+      <div class="detail-row"><div class="dr-label">Eligibility</div><div class="dr-value">After completion of the probationary period.</div></div>
+      <div class="detail-row"><div class="dr-label">Entitlement</div><div class="dr-value">For employees with children <strong>below 7 years old</strong>:<ul><li><strong>6 days</strong> — Singaporean citizen children</li><li><strong>2 days</strong> — non-Singaporean citizen children</li></ul></div></div>
+      <div class="detail-row"><div class="dr-label">Extended Childcare Leave</div><div class="dr-value"><strong>2 additional days</strong> if the youngest child is <strong>7–12 years old</strong> (inclusive) and a Singaporean citizen.</div></div>
+      <div class="detail-row"><div class="dr-label">Details</div><div class="dr-value"><ul><li>For looking after children, hospital visits, vaccinations, caretaking.</li><li>Must be for the specific purpose — not extra days off.</li><li>Include reason in the "notes" field when requesting.</li></ul></div></div>
+    </div></div>
+  </div>
+
+  <!-- MATERNITY -->
+  <div class="leave-card" id="lc-maternity" data-tags="paid parent" data-search="maternity leave mother pregnancy pregnant delivery baby adoption nursing hybrid birth">
+    <div class="lc-head" onclick="toggleLC(this)">
+      <div class="lc-icon" style="background:#fff7ed">&#129328;</div>
+      <div class="lc-info">
+        <h3>Maternity Leave</h3>
+        <div class="lc-sub">Support for new mothers and growing families</div>
+      </div>
+      <div class="lc-tags">
+        <span class="lc-tag" style="background:#fff7ed;color:#ea580c;">Paid</span>
+        <span class="lc-tag" style="background:#fef3c7;color:#92400e;">Parents</span>
+      </div>
+      <span class="lc-badge">90 – 120 days</span>
+      <svg class="lc-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="lc-body"><div class="lc-body-inner">
+      <div class="detail-row"><div class="dr-label">Eligibility</div><div class="dr-value">From <strong>90 days</strong> after commencement of employment.</div></div>
+      <div class="detail-row"><div class="dr-label">Entitlement</div><div class="dr-value"><ul><li><strong>120 days</strong> — Singaporean citizen child</li><li><strong>90 days</strong> — non-Singaporean citizen child</li></ul></div></div>
+      <div class="detail-row"><div class="dr-label">Adoption</div><div class="dr-value"><strong>12 weeks</strong> of paid adoption leave per Ministry of Manpower terms.</div></div>
+      <div class="detail-row"><div class="dr-label">Timing</div><div class="dr-value">May start up to <strong>30 days before</strong> expected delivery date.</div></div>
+      <div class="detail-row"><div class="dr-label">Flexible Return</div><div class="dr-value"><ul><li>Up to <strong>6 months</strong> post-birth: hybrid work schedule (subject to manager agreement).</li><li>Starts with up to <strong>3 remote days/week</strong>, transitioning to 5 office days by the time child reaches 6 months.</li></ul></div></div>
+      <div class="detail-row"><div class="dr-label">Nursing Breaks</div><div class="dr-value">1–2 breaks per day (total &#8804; <strong>1 hour</strong>) for <strong>12 months</strong> after delivery.</div></div>
+      <div class="detail-row"><div class="dr-label">Requirement</div><div class="dr-value">Newborn's birth certificate.</div></div>
+    </div></div>
+  </div>
+
+  <!-- PATERNITY -->
+  <div class="leave-card" id="lc-paternity" data-tags="paid probation parent" data-search="paternity leave father dad newborn baby birth certificate">
+    <div class="lc-head" onclick="toggleLC(this)">
+      <div class="lc-icon" style="background:#f0fdfa">&#128104;</div>
+      <div class="lc-info">
+        <h3>Paternity Leave</h3>
+        <div class="lc-sub">Bond with your newborn</div>
+      </div>
+      <div class="lc-tags">
+        <span class="lc-tag" style="background:#f0fdfa;color:#0d9488;">Paid</span>
+        <span class="lc-tag" style="background:#fef3c7;color:#92400e;">Parents</span>
+      </div>
+      <span class="lc-badge">5 – 14 days</span>
+      <svg class="lc-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="lc-body"><div class="lc-body-inner">
+      <div class="detail-row"><div class="dr-label">Eligibility</div><div class="dr-value">After completion of the probationary period.</div></div>
+      <div class="detail-row"><div class="dr-label">Entitlement</div><div class="dr-value"><ul><li><strong>14 calendar days</strong> — Singaporean citizen newborn</li><li><strong>5 working days</strong> — non-Singaporean citizen newborn</li></ul></div></div>
+      <div class="detail-row"><div class="dr-label">Requirement</div><div class="dr-value">Birth certificate must be submitted to HR.</div></div>
+    </div></div>
+  </div>
+
+  <!-- COMPASSIONATE -->
+  <div class="leave-card" id="lc-compassionate" data-tags="paid day1" data-search="compassionate leave bereavement death family funeral father mother sibling spouse children">
+    <div class="lc-head" onclick="toggleLC(this)">
+      <div class="lc-icon" style="background:#fef2f2">&#128156;</div>
+      <div class="lc-info">
+        <h3>Compassionate Leave</h3>
+        <div class="lc-sub">Bereavement — loss of an immediate family member</div>
+      </div>
+      <div class="lc-tags">
+        <span class="lc-tag" style="background:#fef2f2;color:#dc2626;">Paid</span>
+        <span class="lc-tag" style="background:#fef2f2;color:#dc2626;">From Day 1</span>
+      </div>
+      <span class="lc-badge">5 days</span>
+      <svg class="lc-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="lc-body"><div class="lc-body-inner">
+      <div class="detail-row"><div class="dr-label">Eligibility</div><div class="dr-value">From the commencement of employment.</div></div>
+      <div class="detail-row"><div class="dr-label">Entitlement</div><div class="dr-value"><strong>5 working days</strong> for death of an immediate family member (father, mother, siblings, children, or spouse).</div></div>
+      <div class="detail-row"><div class="dr-label">Requirement</div><div class="dr-value">Documentation may be requested by HR.</div></div>
+    </div></div>
+  </div>
+
+  <!-- UNPAID -->
+  <div class="leave-card" id="lc-unpaid" data-tags="" data-search="unpaid leave no pay exceptional circumstances annual leave exhausted">
+    <div class="lc-head" onclick="toggleLC(this)">
+      <div class="lc-icon" style="background:#f5f5f5">&#128197;</div>
+      <div class="lc-info">
+        <h3>Unpaid Leave</h3>
+        <div class="lc-sub">Exceptional circumstances only</div>
+      </div>
+      <div class="lc-tags">
+        <span class="lc-tag" style="background:#f5f5f5;color:#737373;">Unpaid</span>
+      </div>
+      <span class="lc-badge" style="background:#f3f4f6;color:#6b7280;">Case by case</span>
+      <svg class="lc-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="lc-body"><div class="lc-body-inner">
+      <div class="detail-row"><div class="dr-label">Entitlement</div><div class="dr-value">Available on prior approval of <strong>both</strong> line manager and HR.</div></div>
+      <div class="detail-row"><div class="dr-label">Details</div><div class="dr-value"><ul><li>Generally discouraged — only for exceptional circumstances.</li><li>Permitted exclusively when all annual leave is fully used.</li></ul></div></div>
+      <div class="callout callout-amber"><span>&#9888;&#65039;</span><span>Unpaid leave exceeding 2 weeks: no benefits accrual or bonus eligibility for that period.</span></div>
+    </div></div>
+  </div>
+
+  <!-- PUBLIC -->
+  <div class="leave-card" id="lc-public" data-tags="paid day1" data-search="public holiday government gazette weekend lieu">
+    <div class="lc-head" onclick="toggleLC(this)">
+      <div class="lc-icon" style="background:#fffbeb">&#127881;</div>
+      <div class="lc-info">
+        <h3>Public Holidays</h3>
+        <div class="lc-sub">Government-gazetted holidays</div>
+      </div>
+      <div class="lc-tags">
+        <span class="lc-tag" style="background:#fffbeb;color:#b45309;">Paid</span>
+      </div>
+      <span class="lc-badge" style="background:#fffbeb;color:#b45309;">Per govt. regulation</span>
+      <svg class="lc-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="lc-body"><div class="lc-body-inner">
+      <div class="detail-row"><div class="dr-label">Entitlement</div><div class="dr-value">As per government regulation.</div></div>
+      <div class="detail-row"><div class="dr-label">In Lieu</div><div class="dr-value">If a public holiday falls on a weekend, it is compensated to the <strong>nearest working day</strong>.</div></div>
+    </div></div>
+  </div>
+
+  <div class="no-results" id="noResults" style="display:none;">
+    <div class="nr-icon">&#128269;</div>
+    <p>No leave types match your search or filter.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════ CALCULATOR TAB ═══════════════════ -->
+<div class="tab-panel" id="tab-calculator">
+  <div class="calc-layout">
+    <div class="calc-form">
+      <h2>Leave Calculator</h2>
+      <p class="calc-desc">Enter your details to see your personal leave entitlements.</p>
+
+      <div class="field">
+        <label>Date of Joining</label>
+        <input type="date" id="calcJoinDate">
+      </div>
+      <div class="field">
+        <label>Probation Completed?</label>
+        <select id="calcProbation">
+          <option value="yes">Yes</option>
+          <option value="no">No — still in probation</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Do you have children below 7?</label>
+        <select id="calcChildren">
+          <option value="none">No</option>
+          <option value="sg">Yes — Singaporean citizen</option>
+          <option value="nonsg">Yes — non-Singaporean citizen</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Child aged 7–12 who is a Singaporean citizen?</label>
+        <select id="calcExtChild">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Marital Status</label>
+        <select id="calcMarried">
+          <option value="single">Single / Already used marriage leave</option>
+          <option value="getting-married">Getting married (haven't used leave yet)</option>
+        </select>
+      </div>
+
+      <button class="calc-btn" onclick="calculate()">Calculate My Entitlements</button>
+    </div>
+
+    <div class="calc-results" id="calcResults">
+      <h2>Your Entitlements</h2>
+      <div class="calc-empty" id="calcEmpty">
+        <div class="ce-icon">&#128202;</div>
+        <p>Fill in the form and hit calculate to see your personalised leave breakdown.</p>
+      </div>
+      <div id="calcOutput" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ FAQ TAB ═══════════════════ -->
+<div class="tab-panel" id="tab-faq">
+
+  <div class="faq-card">
+    <div class="faq-q" onclick="toggleFaq(this)">How do I request leave?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="faq-a"><div class="faq-a-inner"><p>Submit all leave requests through <strong>BambooHR</strong>. Planned leave requires <strong>30 days' advance notice</strong>. Your manager must approve the request on BambooHR before the leave is considered granted.</p></div></div>
+  </div>
+
+  <div class="faq-card">
+    <div class="faq-q" onclick="toggleFaq(this)">Can I carry forward my leave?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="faq-a"><div class="faq-a-inner"><p>Only <strong>annual leave</strong> can be carried forward — up to 50% of your entitlement. Casual leave and all other leave types are forfeited at year-end. Carried-forward leave must be used by <strong>30 June</strong> of the following year.</p></div></div>
+  </div>
+
+  <div class="faq-card">
+    <div class="faq-q" onclick="toggleFaq(this)">What happens to my leave when I resign?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="faq-a"><div class="faq-a-inner"><p>Only <strong>accrued annual leave</strong> is eligible for encashment. You cannot apply for new annual leave after resignation is accepted. Pre-approved leave during the notice period requires manager agreement. Any leave taken in excess of your entitlement will be deducted from your final salary.</p></div></div>
+  </div>
+
+  <div class="faq-card">
+    <div class="faq-q" onclick="toggleFaq(this)">When do I need a medical certificate for sick leave?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="faq-a"><div class="faq-a-inner"><p>A medical certificate may be requested if your sick leave: is <strong>more than 2 consecutive days</strong>, is taken <strong>before or after a weekend/public holiday/leave day</strong>, or is taken <strong>during the notice period</strong>.</p></div></div>
+  </div>
+
+  <div class="faq-card">
+    <div class="faq-q" onclick="toggleFaq(this)">Can I take leave during my notice period?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="faq-a"><div class="faq-a-inner"><p>Generally, no. The exceptions are: <strong>sick leave</strong> in the event of illness (with a medical certificate), and <strong>annual leave</strong> that was previously approved by your line manager before you resigned.</p></div></div>
+  </div>
+
+  <div class="faq-card">
+    <div class="faq-q" onclick="toggleFaq(this)">I'm getting married — how does marriage leave work?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="faq-a"><div class="faq-a-inner"><p>You get <strong>3 paid days</strong>, but they must be taken on the day of or within 7 days of the marriage, and all 3 days must be used together (no splitting). This is a one-time benefit. Submit your marriage certificate to HR afterward.</p></div></div>
+  </div>
+
+  <div class="faq-card">
+    <div class="faq-q" onclick="toggleFaq(this)">What's the flexible return policy after maternity leave?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="faq-a"><div class="faq-a-inner"><p>For up to <strong>6 months after birth</strong>, you can adopt a hybrid work schedule (subject to manager agreement). It starts with up to <strong>3 remote days per week</strong>, gradually transitioning to full office attendance by the time the child reaches 6 months. You're also entitled to 1–2 nursing breaks per day (total max 1 hour) for 12 months after delivery.</p></div></div>
+  </div>
+
+  <div class="faq-card">
+    <div class="faq-q" onclick="toggleFaq(this)">Can I take unpaid leave?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="faq-a"><div class="faq-a-inner"><p>Unpaid leave is discouraged and only available in exceptional circumstances when all annual leave has been exhausted. It requires approval from <strong>both</strong> your line manager and HR. If it exceeds 2 weeks, you won't accrue benefits or receive a bonus for that period.</p></div></div>
+  </div>
+
+  <div class="faq-card">
+    <div class="faq-q" onclick="toggleFaq(this)">I can't see a leave type on BambooHR — what should I do?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="faq-a"><div class="faq-a-inner"><p>Reach out to <strong>people@wego.com</strong> and the HR team will help you get it sorted.</p></div></div>
+  </div>
+
+</div>
+
+</div><!-- /app -->
+
+<script>
+// ── TAB SWITCHING ──
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── OVERVIEW CARD → LEAVE TYPE ──
+function goToLeave(id) {
+  // switch to leaves tab
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-leaves').classList.add('active');
+  document.querySelectorAll('.tab-btn')[1].classList.add('active');
+  // open the card
+  const card = document.getElementById('lc-' + id);
+  if (card && !card.classList.contains('open')) card.classList.add('open');
+  // highlight briefly
+  card.classList.add('highlight');
+  setTimeout(() => card.classList.remove('highlight'), 2000);
+  setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+// ── ACCORDION TOGGLES ──
+function toggleLC(head) { head.closest('.leave-card').classList.toggle('open'); }
+function toggleFaq(q) { q.closest('.faq-card').classList.toggle('open'); }
+
+// ── FILTER CHIPS ──
+function filterLeaves(tag, btn) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('.leave-card');
+  let visible = 0;
+  cards.forEach(c => {
+    const tags = c.dataset.tags || '';
+    if (tag === 'all' || tags.includes(tag)) {
+      c.classList.remove('hidden');
+      visible++;
+    } else {
+      c.classList.add('hidden');
+    }
+  });
+  document.getElementById('noResults').style.display = visible === 0 ? '' : 'none';
+}
+
+// ── GLOBAL SEARCH ──
+function handleSearch(q) {
+  const query = q.toLowerCase().trim();
+  // determine active tab
+  const leavesActive = document.getElementById('tab-leaves').classList.contains('active');
+  const faqActive = document.getElementById('tab-faq').classList.contains('active');
+
+  if (!leavesActive && !faqActive && query.length > 0) {
+    // auto-switch to leaves tab
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-leaves').classList.add('active');
+    document.querySelectorAll('.tab-btn')[1].classList.add('active');
+  }
+
+  // reset filters
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.filter-chip')[0].classList.add('active');
+
+  const cards = document.querySelectorAll('.leave-card');
+  let visible = 0;
+  cards.forEach(c => {
+    if (!query) { c.classList.remove('hidden'); visible++; return; }
+    const text = (c.dataset.search + ' ' + c.textContent).toLowerCase();
+    if (text.includes(query)) { c.classList.remove('hidden'); visible++; }
+    else { c.classList.add('hidden'); }
+  });
+  document.getElementById('noResults').style.display = visible === 0 ? '' : 'none';
+
+  // also filter FAQ
+  document.querySelectorAll('.faq-card').forEach(f => {
+    if (!query) { f.style.display = ''; return; }
+    const text = f.textContent.toLowerCase();
+    f.style.display = text.includes(query) ? '' : 'none';
+  });
+}
+
+// ── CALCULATOR ──
+function calculate() {
+  const joinDate = document.getElementById('calcJoinDate').value;
+  const probation = document.getElementById('calcProbation').value;
+  const children = document.getElementById('calcChildren').value;
+  const extChild = document.getElementById('calcExtChild').value;
+  const married = document.getElementById('calcMarried').value;
+
+  if (!joinDate) { alert('Please enter your date of joining.'); return; }
+
+  const join = new Date(joinDate);
+  const now = new Date();
+  const msInYear = 365.25 * 24 * 60 * 60 * 1000;
+  const yearsOfService = (now - join) / msInYear;
+  const monthsThisYear = (() => {
+    const startOfYear = new Date(now.getFullYear(), 0, 1);
+    const effectiveStart = join > startOfYear ? join : startOfYear;
+    const months = (now.getFullYear() - effectiveStart.getFullYear()) * 12 + now.getMonth() - effectiveStart.getMonth() + 1;
+    return Math.min(12, Math.max(1, months));
+  })();
+
+  const results = [];
+  let total = 0;
+
+  // Annual Leave — prorated
+  const annualFull = 14;
+  const casualFull = 8;
+  const annualProrated = Math.round(annualFull * monthsThisYear / 12 * 10) / 10;
+  const casualProrated = Math.round(casualFull * monthsThisYear / 12 * 10) / 10;
+  results.push({ icon: '🌴', name: 'Annual Leave', days: annualProrated, unit: 'days', bg: '#e8f5e0', color: '#489424', note: `${monthsThisYear} months this year` });
+  results.push({ icon: '☕', name: 'Casual Leave', days: casualProrated, unit: 'days', bg: '#e8f5e0', color: '#489424', note: `${monthsThisYear} months this year` });
+  total += annualProrated + casualProrated;
+
+  // Sick Leave
+  results.push({ icon: '🩹', name: 'Sick Leave (outpatient)', days: 14, unit: 'days', bg: '#fff1f2', color: '#e11d48', note: 'Up to 60 with hospitalisation' });
+  total += 14;
+
+  // Marriage
+  if (married === 'getting-married' && probation === 'yes') {
+    results.push({ icon: '💍', name: 'Marriage Leave', days: 3, unit: 'days', bg: '#faf5ff', color: '#9333ea', note: 'One-time benefit' });
+    total += 3;
+  }
+
+  // Childcare
+  if (children !== 'none' && probation === 'yes') {
+    const cc = children === 'sg' ? 6 : 2;
+    results.push({ icon: '👶', name: 'Childcare Leave', days: cc, unit: 'days', bg: '#eff6ff', color: '#2563eb', note: children === 'sg' ? 'SG citizen child <7' : 'Non-SG child <7' });
+    total += cc;
+  }
+
+  // Extended childcare
+  if (extChild === 'yes' && probation === 'yes') {
+    results.push({ icon: '🧒', name: 'Extended Childcare', days: 2, unit: 'days', bg: '#eff6ff', color: '#2563eb', note: 'SG citizen child 7–12' });
+    total += 2;
+  }
+
+  // Compassionate
+  results.push({ icon: '💜', name: 'Compassionate Leave', days: 5, unit: 'days', bg: '#fef2f2', color: '#dc2626', note: 'If needed (immediate family)' });
+
+  // Build HTML
+  let html = '';
+  const svcText = yearsOfService < 1 ? `${Math.round(yearsOfService * 12)} months` : `${Math.round(yearsOfService * 10) / 10} years`;
+  html += `<div class="callout callout-green" style="margin-bottom:20px"><span>&#9989;</span><span>You've been with Wego for approximately <strong>${svcText}</strong>. ${probation === 'yes' ? 'Probation completed.' : 'Still in probation — some leaves are not yet available.'}</span></div>`;
+
+  results.forEach(r => {
+    html += `<div class="result-row" style="background:${r.bg}20">
+      <div class="rr-left">
+        <div class="rr-icon" style="background:${r.bg}">${r.icon}</div>
+        <div><div class="rr-name">${r.name}</div><div class="rr-note">${r.note}</div></div>
+      </div>
+      <div><span class="rr-days" style="color:${r.color}">${r.days}</span><span class="rr-unit">${r.unit}</span></div>
+    </div>`;
+  });
+
+  html += `<div class="result-total">
+    <div class="rt-label">Total Paid Leave (excl. compassionate)</div>
+    <div><span class="rt-num">${Math.round(total * 10) / 10}</span><span class="rt-unit">days</span></div>
+  </div>`;
+
+  document.getElementById('calcEmpty').style.display = 'none';
+  document.getElementById('calcOutput').style.display = '';
+  document.getElementById('calcOutput').innerHTML = html;
+}
+
+// ── KEYBOARD SHORTCUT ──
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    document.getElementById('globalSearch').focus();
+  }
+});
+</script>
+</body>
+</html>
